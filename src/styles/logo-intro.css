@@ -1,0 +1,224 @@
+/* ==========================================================================
+   LogoIntro — Reference-inspired coordinated logo & wordmark preloader
+   Source asset: src/assets/rive-up-logo-crop.jpg (980x980 untouched)
+   ========================================================================== */
+
+.logo-intro-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #080808;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 48px);
+  overflow: hidden;
+  will-change: opacity, transform;
+}
+
+/* Subtle architectural guide lines echoing the reference video's dark stage */
+.logo-intro-guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.logo-intro-axis-x {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.055);
+  transform: translateY(-50%);
+}
+
+.logo-intro-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transform: translate(-50%, -50%);
+}
+
+.logo-intro-ring--1 {
+  width: min(56vw, 640px);
+  height: min(56vw, 640px);
+}
+
+.logo-intro-ring--2 {
+  width: min(82vw, 980px);
+  height: min(82vw, 980px);
+}
+
+.logo-intro-ring--3 {
+  width: min(110vw, 1340px);
+  height: min(110vw, 1340px);
+}
+
+/* Horizontally centered final lockup row: [LOGO] [CREATIVE MINDS] */
+.logo-intro-lockup {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+/* Crisp responsive white backing plate hosting the exact original logo */
+.logo-intro-frame {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background-color: #FFFFFF;
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+  will-change: width, height, transform, opacity;
+}
+
+.logo-intro-slice {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: clip-path, transform;
+}
+
+.logo-intro-slice img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Subtle geometric registration lines sweeping strictly along RIVE & UP */
+.logo-intro-rule {
+  position: absolute;
+  width: 2.5px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.logo-intro-rule--rive {
+  top: 18%;
+  height: 32%;
+  left: 17.75%;
+  background: linear-gradient(180deg, #0755D6, #08B9E9);
+}
+
+.logo-intro-rule--up {
+  top: 50%;
+  height: 32.04%;
+  right: 17.96%;
+  background: linear-gradient(180deg, #F0440B, #FFB20A);
+}
+
+/* Full untouched original logo crossfades cleanly on top — zero seams */
+.logo-intro-master {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.logo-intro-master img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Text reveal container — opens smoothly beside the logo, pushing it left cleanly */
+.logo-intro-wordmark-slot {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  will-change: width, margin-left;
+}
+
+.logo-intro-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.24em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.38rem, 5.2vw, 4.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.042em;
+  text-transform: uppercase;
+  padding-right: 0.04em;
+  will-change: clip-path, transform;
+}
+
+.logo-intro-word-creative {
+  color: #FFFFFF;
+  display: inline-block;
+}
+
+.logo-intro-word-minds {
+  color: #F0440B;
+  display: inline-block;
+}
+
+/* Reference-inspired stepped orange curtain blocks for exit transition */
+.logo-intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.logo-intro-curtain-col {
+  width: 100%;
+  height: 100%;
+  background-color: #F0440B;
+  will-change: transform;
+}
+
+/* Quiet Skip button for accessibility */
+.logo-intro-skip {
+  position: fixed;
+  bottom: clamp(18px, 3.5vw, 32px);
+  right: clamp(18px, 4vw, 40px);
+  z-index: 10001;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.68);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.logo-intro-skip:hover {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.logo-intro-skip:focus-visible {
+  outline: 2px solid #08B9E9;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .logo-intro-wordmark {
+    font-size: clamp(1.22rem, 6.2vw, 1.75rem);
+    letter-spacing: -0.038em;
+  }
+}

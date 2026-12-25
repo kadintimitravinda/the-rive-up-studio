@@ -1,0 +1,243 @@
+/* ==========================================================================
+   HeroProductSpread — Pure transparent floating product composition
+   Individual drag, 3D tilt rotation, inertial spring return.
+   NO card boxes, NO image frames, NO rectangular backgrounds.
+   ========================================================================== */
+
+.product-spread-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(440px, 39vw, 560px);
+  overflow: visible;
+  perspective: 1100px;
+}
+
+.product-float-slot {
+  position: absolute;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.product-float-slot.is-hovered {
+  z-index: 25 !important;
+}
+
+.product-float-slot.is-dragging {
+  z-index: 40 !important;
+}
+
+.product-drag-handle {
+  position: relative;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.product-drag-handle:active,
+.product-float-slot.is-dragging .product-drag-handle {
+  cursor: grabbing;
+}
+
+.product-float-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 26px 32px rgba(8, 8, 8, 0.16));
+  transition: filter 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-float-slot.is-hovered .product-float-img {
+  filter: drop-shadow(0 38px 44px rgba(8, 8, 8, 0.23));
+}
+
+.product-float-slot.is-dragging .product-float-img {
+  filter: drop-shadow(0 48px 54px rgba(8, 8, 8, 0.28));
+}
+
+/* 1. CENTER — Skincare Serum Dropper Bottle (largest anchor) */
+.product-slot--serum {
+  width: clamp(118px, 12.2vw, 158px);
+  left: 50%;
+  top: 50%;
+  margin-left: calc(clamp(118px, 12.2vw, 158px) / -2);
+  margin-top: clamp(-215px, -17.5vw, -178px);
+  z-index: 4;
+}
+
+/* 2. LEFT — Fresh Orange Juice Bottle */
+.product-slot--juice {
+  width: clamp(92px, 9.4vw, 124px);
+  left: 2%;
+  bottom: 14%;
+  z-index: 3;
+}
+
+/* 3. RIGHT — Modern Mirrorless Digital Camera */
+.product-slot--camera {
+  width: clamp(150px, 16.5vw, 224px);
+  right: 0%;
+  bottom: 17%;
+  z-index: 5;
+}
+
+/* 4. UPPER-RIGHT (Depth Back) — Luxury Faceted Perfume Bottle */
+.product-slot--perfume {
+  width: clamp(94px, 9.8vw, 126px);
+  right: 11%;
+  top: 1%;
+  z-index: 2;
+}
+
+.product-slot--perfume .product-float-img {
+  filter: drop-shadow(0 20px 26px rgba(8, 8, 8, 0.13));
+}
+
+/* 5. LOWER-LEFT FRONT — Premium Cosmetic Cream Jar */
+.product-slot--jar {
+  width: clamp(102px, 10.6vw, 144px);
+  left: 17%;
+  bottom: 2%;
+  z-index: 6;
+}
+
+/* 6. PRE-WIRED SLOT — Designer Sneaker (ready to mount once asset is supplied) */
+.product-slot--sneaker {
+  width: clamp(148px, 15.5vw, 208px);
+  right: 6%;
+  bottom: 0%;
+  z-index: 7;
+}
+
+/* 7. PRE-WIRED SLOT — Modern Laptop (upper-left negative space opposite Perfume) */
+.product-slot--laptop {
+  width: clamp(156px, 16vw, 218px);
+  left: -2%;
+  top: 4%;
+  z-index: 3;
+}
+
+/* 8. PRE-WIRED SLOT — Modern Smartphone (upper-mid-right gap between Perfume & Camera) */
+.product-slot--smartphone {
+  width: clamp(64px, 6.6vw, 90px);
+  right: -2%;
+  top: 30%;
+  z-index: 6;
+}
+
+@media (max-width: 1020px) {
+  .product-spread-stage {
+    max-width: 540px;
+    margin: 0 auto;
+    height: clamp(360px, 64vw, 480px);
+  }
+
+  .product-slot--serum {
+    width: clamp(110px, 24vw, 148px);
+    margin-left: calc(clamp(110px, 24vw, 148px) / -2);
+    margin-top: calc(clamp(110px, 24vw, 148px) * -1.35);
+  }
+
+  .product-slot--juice {
+    width: clamp(86px, 18.5vw, 118px);
+    left: 3%;
+    bottom: 14%;
+  }
+
+  .product-slot--camera {
+    width: clamp(138px, 31vw, 206px);
+    right: 2%;
+    bottom: 16%;
+  }
+
+  .product-slot--perfume {
+    width: clamp(86px, 18.5vw, 118px);
+    right: 10%;
+    top: 2%;
+  }
+
+  .product-slot--jar {
+    width: clamp(94px, 20vw, 132px);
+    left: 16%;
+    bottom: 2%;
+  }
+
+  .product-slot--sneaker {
+    width: clamp(128px, 28vw, 184px);
+    right: 6%;
+    bottom: 0%;
+  }
+
+  .product-slot--laptop {
+    width: clamp(134px, 30vw, 192px);
+    left: 0%;
+    top: 4%;
+  }
+
+  .product-slot--smartphone {
+    width: clamp(58px, 13vw, 82px);
+    right: 0%;
+    top: 31%;
+  }
+}
+
+@media (max-width: 560px) {
+  .product-spread-stage {
+    height: clamp(300px, 82vw, 370px);
+    margin-top: 8px;
+  }
+
+  .product-slot--serum {
+    width: 104px;
+    margin-left: -52px;
+    margin-top: -144px;
+  }
+
+  .product-slot--juice {
+    width: 82px;
+    left: 0%;
+    bottom: 16%;
+  }
+
+  .product-slot--camera {
+    width: 132px;
+    right: -1%;
+    bottom: 18%;
+  }
+
+  .product-slot--perfume {
+    width: 78px;
+    right: 7%;
+    top: 1%;
+  }
+
+  .product-slot--jar {
+    width: 88px;
+    left: 14%;
+    bottom: 1%;
+  }
+
+  .product-slot--sneaker {
+    width: 120px;
+    right: 4%;
+    bottom: 0%;
+  }
+
+  .product-slot--laptop {
+    width: 122px;
+    left: -1%;
+    top: 3%;
+  }
+
+  .product-slot--smartphone {
+    width: 54px;
+    right: 0%;
+    top: 30%;
+  }
+}

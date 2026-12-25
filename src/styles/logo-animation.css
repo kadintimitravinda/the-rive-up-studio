@@ -1,0 +1,428 @@
+/* ==========================================================================
+   LogoAnimation — Precision multi-layer masking of the official logo file
+   Source asset: src/assets/rive-up-logo-crop.jpg (980x980 untouched)
+   ========================================================================== */
+
+.logo-anim-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+/* Crisp white square backing matching the official logo plate */
+.logo-anim-plate {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--white);
+  border-radius: var(--radius-sharp);
+  overflow: hidden;
+}
+
+/* Base layer styling — every slice renders the EXACT same original image */
+.logo-anim-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: clip-path, opacity, transform;
+}
+
+.logo-anim-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Subtle horizontal sweep accent aligned strictly to RIVE & UP bands */
+.logo-anim-sweep {
+  position: absolute;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.logo-anim-sweep--rive {
+  top: 18%;
+  height: 32%;
+  left: 17.75%;
+  width: 3px;
+  background: linear-gradient(180deg, #0755D6, #08B9E9);
+  box-shadow: 0 0 12px rgba(8, 185, 233, 0.55);
+}
+
+.logo-anim-sweep--up {
+  top: 50%;
+  height: 32.04%;
+  right: 17.96%;
+  width: 3px;
+  background: linear-gradient(180deg, #F0440B, #FFB20A);
+  box-shadow: 0 0 12px rgba(255, 178, 10, 0.55);
+}
+
+/* Full untouched master lock layer — eliminates any subpixel seams on finish */
+.logo-anim-master {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.logo-anim-master img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Optional slice inspector overlay (preview page only) */
+.logo-anim-guides {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.logo-guide-box {
+  position: absolute;
+  border: 1px dashed rgba(7, 85, 214, 0.72);
+  background: rgba(8, 185, 233, 0.06);
+}
+
+.logo-guide-box--orange {
+  border-color: rgba(240, 68, 11, 0.8);
+  background: rgba(255, 178, 10, 0.08);
+}
+
+.logo-guide-box--dark {
+  border-color: rgba(8, 8, 8, 0.55);
+  background: rgba(8, 8, 8, 0.04);
+}
+
+/* --------------------------------------------------------------------------
+   Navbar Hover Variant — subtle, zero layout shift, respects reduced motion
+   -------------------------------------------------------------------------- */
+.logo-nav-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  background-color: var(--white);
+  border-radius: var(--radius-sharp);
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-editorial);
+}
+
+.logo-nav-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.logo-nav-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Delicate gradient band register sheen across RIVE & UP on hover */
+.logo-nav-sheen {
+  position: absolute;
+  left: 17.75%;
+  right: 17.96%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-115%);
+  transition: transform 0.52s var(--ease-editorial), opacity 0.28s ease;
+}
+
+.logo-nav-sheen--rive {
+  top: 19%;
+  height: 29%;
+  background: linear-gradient(90deg, transparent 0%, rgba(8, 185, 233, 0.38) 50%, transparent 100%);
+  mix-blend-mode: screen;
+}
+
+.logo-nav-sheen--up {
+  top: 51%;
+  height: 29%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 178, 10, 0.42) 50%, transparent 100%);
+  mix-blend-mode: screen;
+  transform: translateX(115%);
+}
+
+.logo-nav-btn:hover .logo-nav-sheen,
+.logo-nav-btn:focus-visible .logo-nav-sheen {
+  opacity: 1;
+  transform: translateX(115%);
+}
+
+.logo-nav-btn:hover .logo-nav-sheen--up,
+.logo-nav-btn:focus-visible .logo-nav-sheen--up {
+  transform: translateX(-115%);
+}
+
+.logo-nav-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid transparent;
+  pointer-events: none;
+  transition: border-color 0.28s ease;
+}
+
+.logo-nav-btn:hover::after,
+.logo-nav-btn:focus-visible::after {
+  border-color: var(--cyan);
+}
+
+/* --------------------------------------------------------------------------
+   Intro Fullscreen Overlay Variant
+   -------------------------------------------------------------------------- */
+.logo-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 24px;
+}
+
+.logo-intro-caption {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(247, 247, 245, 0.56);
+}
+
+.logo-intro-skip {
+  position: fixed;
+  bottom: clamp(20px, 4vw, 36px);
+  right: clamp(20px, 4vw, 40px);
+  padding: 8px 16px;
+  border: 1px solid rgba(247, 247, 245, 0.28);
+  border-radius: var(--radius-sharp);
+  color: rgba(247, 247, 245, 0.78);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.logo-intro-skip:hover {
+  border-color: var(--offwhite);
+  color: var(--white);
+}
+
+/* --------------------------------------------------------------------------
+   Standalone Dark Studio Preview Page (?preview=logo)
+   -------------------------------------------------------------------------- */
+.logo-preview-page {
+  min-height: 100svh;
+  background-color: var(--black);
+  color: var(--offwhite);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 3vw, 36px) clamp(20px, 4vw, 56px);
+}
+
+.logo-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(247, 247, 245, 0.14);
+}
+
+.logo-preview-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.logo-preview-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.logo-preview-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.logo-preview-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid rgba(247, 247, 245, 0.26);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--offwhite);
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.logo-preview-back:hover {
+  background-color: var(--offwhite);
+  border-color: var(--offwhite);
+  color: var(--black);
+}
+
+.logo-preview-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: clamp(32px, 6vw, 64px) 0;
+}
+
+.logo-preview-navmock {
+  width: min(100%, 720px);
+  padding: 14px 24px;
+  border: 1px solid rgba(247, 247, 245, 0.16);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo-preview-navlinks {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.84rem;
+  color: rgba(247, 247, 245, 0.65);
+}
+
+.logo-preview-hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(247, 247, 245, 0.56);
+  text-align: center;
+}
+
+.logo-preview-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(247, 247, 245, 0.14);
+}
+
+.logo-control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border: 1px solid rgba(247, 247, 245, 0.22);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(247, 247, 245, 0.82);
+  transition: all 0.22s var(--ease-editorial);
+}
+
+.logo-ctrl-btn:hover {
+  border-color: var(--offwhite);
+  color: var(--white);
+}
+
+.logo-ctrl-btn.is-active {
+  background-color: var(--offwhite);
+  border-color: var(--offwhite);
+  color: var(--black);
+}
+
+.logo-ctrl-btn--primary {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+}
+
+.logo-ctrl-btn--primary:hover {
+  background-color: #0648b8;
+  border-color: #0648b8;
+}
+
+.logo-preview-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  color: rgba(247, 247, 245, 0.64);
+}
+
+.logo-preview-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-preview-swatch i {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-nav-sheen {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo-preview-navlinks {
+    display: none;
+  }
+
+  .logo-preview-swatches {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}

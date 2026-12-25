@@ -1,0 +1,574 @@
+/* ==========================================================================
+   HERO — Centered editorial composition (Beyond One layout inspiration)
+   Off-white (#F7F7F5) with interactive fine-line square LineGrid,
+   synchronized rotating service headline, prominent centered visual showcase,
+   description, CTAs, and four centered service selectors.
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  background-color: var(--offwhite);
+  color: var(--black);
+  min-height: 100svh;
+  padding: clamp(104px, 9.5vw, 128px) 0 clamp(28px, 3.2vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* Strictly contained fine-line interactive grid layer */
+.hero-dotgrid-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(22px, 3vw, 34px);
+}
+
+/* --------------------------------------------------------------------------
+   Centered Vertical Composition Stack
+   1. Branding label  2. Headline  3. Animated service name
+   4. Large showcase  5. Description  6. CTAs  7. Four selectors
+   -------------------------------------------------------------------------- */
+.hero-centered {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+/* 1. Branding pill */
+.hero-pill {
+  background-color: var(--white);
+  color: var(--black);
+  border: 1px solid var(--border-dark);
+}
+
+.hero-pill .section-pill-dot {
+  transition: background-color 0.4s ease;
+}
+
+/* 2 & 3. Centered main headline + masked overlapping slot-roll service name */
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.15rem, 4.15vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: var(--black);
+  max-width: 19ch;
+  text-align: center;
+}
+
+@media (min-width: 960px) {
+  .hero-title {
+    max-width: none;
+  }
+}
+
+.hero-title-static {
+  display: block;
+}
+
+/* Locked-height slot mask centered horizontally — zero vertical jump */
+.hero-rotating-clip {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 1.24em;
+  width: 100%;
+  margin-top: 0.04em;
+}
+
+.hero-rotating-word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  margin: 0 auto;
+  text-align: center;
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12em;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+/* 4. Prominent centered visual showcase */
+.hero-showcase-wrap {
+  width: 100%;
+  max-width: 780px;
+  margin-top: clamp(2px, 0.8vw, 10px);
+}
+
+.hero-showcase-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 26px;
+  overflow: hidden;
+  background-color: #eeede8;
+  border: 1px solid rgba(8, 8, 8, 0.085);
+  box-shadow:
+    0 30px 70px rgba(8, 8, 8, 0.11),
+    0 8px 20px rgba(8, 8, 8, 0.045);
+  transition: box-shadow 0.4s var(--ease-editorial);
+}
+
+.hero-showcase-frame:hover {
+  box-shadow:
+    0 38px 82px rgba(8, 8, 8, 0.15),
+    0 12px 26px rgba(8, 8, 8, 0.065);
+}
+
+.hero-showcase-slide {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.hero-showcase-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero-showcase-img.is-kenburns {
+  animation-name: heroKenBurns;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation-fill-mode: forwards;
+}
+
+.hero-showcase-frame.is-paused .hero-showcase-img.is-kenburns {
+  animation-play-state: paused;
+}
+
+@keyframes heroKenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.052);
+  }
+}
+
+/* Brand Design Reel Beat 2 — Isolated Skincare, Perfume, Juice & Cosmetic Jar */
+.hero-brand-beat {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #fafaf7 0%,
+    #ecebe5 68%,
+    #e2e1da 100%
+  );
+  overflow: hidden;
+  z-index: 2;
+}
+
+.hero-beat-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(8, 8, 8, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 8, 8, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+}
+
+.hero-beat-kicker {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: rgba(8, 8, 8, 0.46);
+}
+
+.hero-beat-item {
+  position: absolute;
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 22px 26px rgba(8, 8, 8, 0.18));
+}
+
+.hero-beat-item--serum {
+  width: 20%;
+  left: 40%;
+  bottom: 12%;
+  z-index: 4;
+}
+
+.hero-beat-item--juice {
+  width: 16%;
+  left: 19%;
+  bottom: 15%;
+  z-index: 3;
+}
+
+.hero-beat-item--perfume {
+  width: 18%;
+  right: 17%;
+  top: 10%;
+  z-index: 2;
+}
+
+.hero-beat-item--jar {
+  width: 18%;
+  right: 21%;
+  bottom: 10%;
+  z-index: 5;
+}
+
+/* Subtle top-left paused pill only while hovering */
+.hero-showcase-paused {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 6;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(8, 8, 8, 0.78);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* Bright frosted metadata pills */
+.hero-showcase-meta {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.hero-showcase-caption {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(8, 8, 8, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(8, 8, 8, 0.82);
+}
+
+.hero-showcase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(8, 8, 8, 0.09);
+  box-shadow: 0 8px 20px rgba(8, 8, 8, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--black);
+  white-space: nowrap;
+}
+
+.hero-showcase-badge-mark {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* 5. Supporting description centered */
+.hero-desc {
+  max-width: 52ch;
+  margin-top: 2px;
+  font-size: clamp(0.98rem, 1.14vw, 1.1rem);
+  line-height: 1.62;
+  color: var(--ink-dark-muted);
+  text-align: center;
+}
+
+/* 6. CTA buttons centered */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.hero-link-quiet {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--black);
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid rgba(8, 8, 8, 0.28);
+  transition: color 0.22s ease, border-color 0.22s ease;
+}
+
+.hero-link-quiet:hover {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+
+/* 7. Four service selector buttons centered at bottom */
+.hero-selectors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.hero-selector {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(8, 8, 8, 0.12);
+  background-color: rgba(255, 255, 255, 0.78);
+  color: rgba(8, 8, 8, 0.74);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    color 0.24s ease,
+    border-color 0.24s ease,
+    background-color 0.24s ease;
+}
+
+.hero-selector:hover {
+  color: var(--black);
+  border-color: rgba(8, 8, 8, 0.28);
+  background-color: var(--white);
+}
+
+.hero-selector:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.hero-selector.is-active {
+  color: var(--white);
+  border-color: var(--black);
+  background-color: transparent;
+}
+
+.hero-selector-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--black);
+  z-index: 0;
+}
+
+.hero-selector-dot {
+  position: relative;
+  z-index: 1;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--sel-accent);
+  flex-shrink: 0;
+}
+
+.hero-selector-label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.hero-selector-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  z-index: 2;
+  background-color: var(--sel-accent);
+  transform-origin: left center;
+  animation-name: heroSelectorFill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.hero-selector-progress.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes heroSelectorFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Bottom scroll affordance centered */
+.hero-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.hero-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(8, 8, 8, 0.72);
+  transition: color 0.2s ease, transform 0.25s var(--ease-editorial);
+}
+
+.hero-scroll:hover {
+  color: var(--blue);
+  transform: translateY(2px);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 959px) {
+  .hero-title {
+    font-size: clamp(2.15rem, 5.6vw, 3.35rem);
+  }
+
+  .hero-showcase-wrap {
+    max-width: 660px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    min-height: auto;
+    padding: 96px 0 36px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.9rem, 8.2vw, 2.65rem);
+    max-width: 16ch;
+  }
+
+  .hero-rotating-clip {
+    height: 1.26em;
+  }
+
+  .hero-showcase-frame {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-md);
+  }
+
+  .hero-beat-item--serum {
+    width: 24%;
+    left: 38%;
+  }
+
+  .hero-beat-item--juice {
+    width: 19%;
+    left: 16%;
+  }
+
+  .hero-beat-item--perfume {
+    width: 21%;
+    right: 14%;
+    top: 13%;
+  }
+
+  .hero-beat-item--jar {
+    width: 22%;
+    right: 19%;
+  }
+
+  .hero-showcase-meta {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .hero-showcase-caption {
+    display: none;
+  }
+
+  .hero-showcase-badge {
+    font-size: 0.6rem;
+    padding: 6px 11px;
+  }
+
+  .hero-selector {
+    padding: 7px 11px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-title {
+    font-size: clamp(1.68rem, 7.8vw, 2.05rem);
+  }
+
+  .hero-rotating-word {
+    font-size: 1.04em;
+  }
+
+  .hero-selectors {
+    gap: 6px;
+  }
+
+  .hero-selector {
+    padding: 7px 10px;
+    font-size: 0.7rem;
+  }
+}

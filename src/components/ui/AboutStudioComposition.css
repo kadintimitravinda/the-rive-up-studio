@@ -1,0 +1,1046 @@
+/* ==========================================================================
+   AboutStudioComposition — Art-directed 4-service studio object showcase
+   1. Brand & Identity specimen sheet (official logo + type + palette)
+   2. Desktop browser mockup (refined editorial website)
+   3. Smartphone titanium shell (polished mobile app UI)
+   4. Anodized laptop hardware mockup (custom software dashboard)
+   ========================================================================== */
+
+.asc-stage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(560px, 49vw, 670px);
+  margin: 0 0 clamp(68px, 8.5vw, 116px);
+  isolation: isolate;
+}
+
+.asc-slot {
+  position: absolute;
+  will-change: transform;
+}
+
+.asc-slot:hover {
+  z-index: 20 !important;
+}
+
+.asc-object {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: default;
+  transform-origin: center center;
+}
+
+/* Shared crisp micro caption tag */
+.asc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(8, 8, 8, 0.62);
+}
+
+.asc-tag--right {
+  align-self: flex-end;
+}
+
+.asc-tag--center {
+  align-self: center;
+}
+
+.asc-tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Placement — balanced asymmetric editorial table composition */
+.asc-slot--identity {
+  left: 0;
+  top: 8px;
+  width: clamp(270px, 26.5vw, 352px);
+  z-index: 6;
+}
+
+.asc-slot--browser {
+  right: 1%;
+  top: 0;
+  width: clamp(390px, 45vw, 610px);
+  z-index: 2;
+}
+
+.asc-slot--laptop {
+  left: 16%;
+  bottom: 0;
+  width: clamp(356px, 40.5vw, 520px);
+  z-index: 4;
+}
+
+.asc-slot--phone {
+  right: 2%;
+  bottom: 4px;
+  width: clamp(160px, 14.8vw, 198px);
+  z-index: 5;
+}
+
+/* --------------------------------------------------------------------------
+   01. BRAND & VISUAL IDENTITY SPECIMEN SHEET
+   -------------------------------------------------------------------------- */
+.asc-identity-sheet {
+  background: linear-gradient(165deg, #ffffff 0%, #f9f9f6 100%);
+  border: 1px solid rgba(8, 8, 8, 0.1);
+  border-radius: 10px;
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow:
+    0 24px 48px rgba(8, 8, 8, 0.08),
+    0 6px 14px rgba(8, 8, 8, 0.045),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: box-shadow 0.34s ease;
+}
+
+.asc-identity:hover .asc-identity-sheet {
+  box-shadow:
+    0 34px 62px rgba(8, 8, 8, 0.12),
+    0 10px 22px rgba(8, 8, 8, 0.06);
+}
+
+.asc-sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(8, 8, 8, 0.08);
+}
+
+.asc-reg-mark {
+  position: relative;
+  width: 12px;
+  height: 12px;
+}
+
+.asc-reg-mark::before,
+.asc-reg-mark::after {
+  content: '';
+  position: absolute;
+  background-color: rgba(8, 8, 8, 0.45);
+}
+
+.asc-reg-mark::before {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.asc-reg-mark::after {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.asc-sheet-meta {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: rgba(8, 8, 8, 0.48);
+}
+
+.asc-identity-core {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.asc-logo-plate {
+  width: 92px;
+  height: 92px;
+  background-color: #ffffff;
+  border: 1px solid rgba(8, 8, 8, 0.09);
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(8, 8, 8, 0.04);
+}
+
+.asc-official-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.asc-type-specimen {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.asc-type-aa {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.35rem;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--black);
+}
+
+.asc-type-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--blue);
+  margin-left: 4px;
+}
+
+.asc-type-rule {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--black) 0%, rgba(8, 8, 8, 0.1) 100%);
+}
+
+.asc-type-caption {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  color: rgba(8, 8, 8, 0.52);
+}
+
+.asc-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.asc-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.asc-swatch-chip {
+  height: 28px;
+  border-radius: 5px;
+  box-shadow: inset 0 -1px 0 rgba(8, 8, 8, 0.08);
+}
+
+.asc-swatch-hex {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.04em;
+  color: rgba(8, 8, 8, 0.58);
+}
+
+/* --------------------------------------------------------------------------
+   02. DESKTOP BROWSER: REFINED WEBSITE DESIGN
+   -------------------------------------------------------------------------- */
+.asc-browser-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(8, 8, 8, 0.14);
+  background-color: #ffffff;
+  box-shadow:
+    0 28px 60px rgba(8, 8, 8, 0.1),
+    0 8px 18px rgba(8, 8, 8, 0.05);
+  transition: box-shadow 0.34s ease;
+}
+
+.asc-browser:hover .asc-browser-frame {
+  box-shadow:
+    0 38px 72px rgba(8, 8, 8, 0.14),
+    0 12px 24px rgba(8, 8, 8, 0.07);
+}
+
+.asc-browser-bar {
+  height: 32px;
+  background-color: #141416;
+  padding: 0 12px;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
+  align-items: center;
+}
+
+.asc-chrome-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.asc-chrome-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.asc-chrome-dots span:nth-child(1) {
+  background-color: #f0440b;
+}
+
+.asc-chrome-dots span:nth-child(2) {
+  background-color: #ffb20a;
+}
+
+.asc-chrome-dots span:nth-child(3) {
+  background-color: #08b9e9;
+}
+
+.asc-browser-url {
+  justify-self: center;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.62);
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 3px 16px;
+  border-radius: 999px;
+}
+
+.asc-web-canvas {
+  background-color: #f7f7f5;
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.asc-web-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(8, 8, 8, 0.08);
+}
+
+.asc-web-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.asc-web-brand i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background-color: #080808;
+  display: block;
+}
+
+.asc-web-brand b {
+  width: 34px;
+  height: 6px;
+  border-radius: 3px;
+  background-color: rgba(8, 8, 8, 0.85);
+  display: block;
+}
+
+.asc-web-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.asc-web-nav-links span {
+  width: 24px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(8, 8, 8, 0.22);
+}
+
+.asc-web-nav-links .asc-web-nav-cta {
+  width: 38px;
+  height: 14px;
+  border-radius: 999px;
+  background-color: #080808;
+}
+
+.asc-web-hero {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.asc-web-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.asc-web-eyebrow {
+  width: 48px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: #f0440b;
+  margin-bottom: 2px;
+}
+
+.asc-web-h1 {
+  height: 14px;
+  border-radius: 3px;
+  background-color: #080808;
+}
+
+.asc-web-h1--wide {
+  width: 88%;
+}
+
+.asc-web-h1--accent {
+  width: 64%;
+  background-color: #0755d6;
+}
+
+.asc-web-p {
+  width: 92%;
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(8, 8, 8, 0.16);
+  margin-top: 2px;
+}
+
+.asc-web-p--short {
+  width: 68%;
+  margin-top: 0;
+}
+
+.asc-web-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.asc-web-btn-primary {
+  width: 58px;
+  height: 18px;
+  border-radius: 999px;
+  background-color: #080808;
+}
+
+.asc-web-btn-ghost {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(8, 8, 8, 0.25);
+}
+
+.asc-web-hero-art {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  height: 108px;
+}
+
+.asc-art-card {
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.asc-art-card--blue {
+  background: linear-gradient(155deg, #0755d6 0%, #08b9e9 100%);
+}
+
+.asc-art-card--dark {
+  background-color: #0d0d0f;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.asc-art-pill--yellow {
+  width: 24px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: #ffb20a;
+}
+
+.asc-art-ring {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 6px solid #f0440b;
+  align-self: flex-end;
+  margin-bottom: -10px;
+  margin-right: -8px;
+}
+
+.asc-web-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(8, 8, 8, 0.08);
+}
+
+.asc-web-tile {
+  background-color: #ffffff;
+  border: 1px solid rgba(8, 8, 8, 0.07);
+  border-radius: 7px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.asc-tile-bar {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.asc-tile-line {
+  width: 86%;
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(8, 8, 8, 0.14);
+}
+
+.asc-tile-line--short {
+  width: 56%;
+  background-color: rgba(8, 8, 8, 0.09);
+}
+
+/* --------------------------------------------------------------------------
+   04. ANODIZED LAPTOP: CUSTOM SOFTWARE DASHBOARD
+   -------------------------------------------------------------------------- */
+.asc-laptop-hardware {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.asc-laptop-lid {
+  position: relative;
+  width: 90%;
+  background: linear-gradient(160deg, #1b1c1f 0%, #0d0d0f 100%);
+  border-radius: 13px 13px 2px 2px;
+  padding: 10px 10px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 20px 44px rgba(8, 8, 8, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: box-shadow 0.34s ease;
+}
+
+.asc-laptop:hover .asc-laptop-lid {
+  box-shadow:
+    0 30px 58px rgba(8, 8, 8, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.asc-laptop-cam {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.asc-laptop-screen {
+  position: relative;
+  border-radius: 5px;
+  overflow: hidden;
+  background-color: #f7f7f5;
+  aspect-ratio: 16 / 10;
+}
+
+.asc-dash-shell {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+}
+
+.asc-dash-nav {
+  background-color: #0e0f12;
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.asc-dash-logo {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #0755d6 0%, #08b9e9 100%);
+  margin-bottom: 6px;
+}
+
+.asc-dash-nav-item {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.asc-dash-nav-item.is-active {
+  background-color: #f0440b;
+  width: 18px;
+}
+
+.asc-dash-main {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.asc-dash-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.asc-dash-title {
+  width: 72px;
+  height: 6px;
+  border-radius: 3px;
+  background-color: #080808;
+}
+
+.asc-dash-avatar {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #0755d6;
+}
+
+.asc-dash-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.asc-kpi-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(8, 8, 8, 0.08);
+  border-radius: 6px;
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.asc-kpi-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.asc-kpi-line {
+  width: 72%;
+  height: 3.5px;
+  border-radius: 2px;
+  background-color: rgba(8, 8, 8, 0.14);
+}
+
+.asc-kpi-line--lg {
+  width: 52%;
+  height: 6px;
+  background-color: #080808;
+}
+
+.asc-dash-chart-box {
+  background-color: #ffffff;
+  border: 1px solid rgba(8, 8, 8, 0.08);
+  border-radius: 7px;
+  padding: 8px 8px 0;
+  flex: 1;
+  min-height: 54px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.asc-dash-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.asc-dash-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.asc-dash-row {
+  background-color: #ffffff;
+  border: 1px solid rgba(8, 8, 8, 0.07);
+  border-radius: 5px;
+  padding: 5px 8px;
+  display: grid;
+  grid-template-columns: 7px 1fr 0.7fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.asc-dash-row i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: block;
+}
+
+.asc-row-bar {
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(8, 8, 8, 0.22);
+}
+
+.asc-row-track {
+  height: 4px;
+  border-radius: 999px;
+  background-color: rgba(8, 8, 8, 0.08);
+  overflow: hidden;
+  display: block;
+}
+
+.asc-row-track em {
+  height: 100%;
+  display: block;
+  border-radius: 999px;
+}
+
+/* Sculpted aluminum laptop base deck */
+.asc-laptop-base {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  border-radius: 2px 2px 10px 10px;
+  background: linear-gradient(180deg, #e5e5e0 0%, #c8c8c2 55%, #9f9f99 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.asc-laptop-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18%;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background-color: rgba(8, 8, 8, 0.24);
+}
+
+.asc-laptop-shadow {
+  width: 92%;
+  height: 14px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(8, 8, 8, 0.22) 0%, rgba(8, 8, 8, 0) 72%);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   03. FLAGSHIP TITANIUM SMARTPHONE: MOBILE APP INTERFACE
+   -------------------------------------------------------------------------- */
+.asc-phone-chassis {
+  position: relative;
+  background: linear-gradient(155deg, #27272b 0%, #0d0d10 55%, #1c1c20 100%);
+  border-radius: 28px;
+  padding: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 26px 52px rgba(8, 8, 8, 0.24),
+    0 8px 18px rgba(8, 8, 8, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: box-shadow 0.34s ease;
+}
+
+.asc-phone:hover .asc-phone-chassis {
+  box-shadow:
+    0 36px 68px rgba(8, 8, 8, 0.3),
+    0 12px 24px rgba(8, 8, 8, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.asc-phone-btn {
+  position: absolute;
+  width: 2.5px;
+  border-radius: 2px;
+  background-color: #2b2b30;
+}
+
+.asc-phone-btn--l1 {
+  left: -2.5px;
+  top: 52px;
+  height: 22px;
+}
+
+.asc-phone-btn--l2 {
+  left: -2.5px;
+  top: 82px;
+  height: 22px;
+}
+
+.asc-phone-btn--r1 {
+  right: -2.5px;
+  top: 66px;
+  height: 30px;
+}
+
+.asc-phone-screen {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background-color: #f7f7f5;
+  padding: 10px 11px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  aspect-ratio: 9 / 19;
+}
+
+.asc-phone-island {
+  align-self: center;
+  width: 34%;
+  height: 11px;
+  border-radius: 999px;
+  background-color: #080808;
+  margin-bottom: 2px;
+}
+
+.asc-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.asc-app-title {
+  width: 52%;
+  height: 7px;
+  border-radius: 3px;
+  background-color: #080808;
+}
+
+.asc-app-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #f0440b;
+}
+
+.asc-app-hero-card {
+  background: linear-gradient(145deg, #0755d6 0%, #0644ac 100%);
+  border-radius: 13px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.asc-app-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.asc-app-chip {
+  width: 26px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.asc-app-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #08b9e9;
+}
+
+.asc-app-hero-line {
+  width: 84%;
+  height: 7px;
+  border-radius: 3px;
+  background-color: #ffffff;
+}
+
+.asc-app-hero-line--sm {
+  width: 56%;
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+.asc-app-cta-pill {
+  margin-top: 4px;
+  width: 44%;
+  height: 15px;
+  border-radius: 999px;
+  background-color: #f0440b;
+}
+
+.asc-app-mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.asc-app-mini-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(8, 8, 8, 0.08);
+  border-radius: 10px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.asc-app-mini-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.asc-app-mini-line {
+  width: 78%;
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(8, 8, 8, 0.22);
+}
+
+.asc-app-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.asc-app-feed-row {
+  background-color: #ffffff;
+  border: 1px solid rgba(8, 8, 8, 0.07);
+  border-radius: 9px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.asc-app-feed-row i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: block;
+}
+
+.asc-app-feed-row span {
+  width: 70%;
+  height: 4.5px;
+  border-radius: 2px;
+  background-color: rgba(8, 8, 8, 0.2);
+}
+
+.asc-app-tabbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 7px 6px 4px;
+  border-top: 1px solid rgba(8, 8, 8, 0.08);
+}
+
+.asc-app-tabbar span {
+  width: 10px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(8, 8, 8, 0.18);
+}
+
+.asc-app-tabbar span.is-on {
+  width: 18px;
+  background-color: #080808;
+}
+
+.asc-phone-home {
+  align-self: center;
+  width: 36%;
+  height: 3px;
+  border-radius: 999px;
+  background-color: rgba(8, 8, 8, 0.25);
+}
+
+/* Subtle diagonal glass reflection across screens */
+.asc-screen-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0) 34%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE — Clean 2×2 on tablet, balanced vertical flow on mobile
+   -------------------------------------------------------------------------- */
+@media (max-width: 1040px) {
+  .asc-stage {
+    min-height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 44px);
+    align-items: center;
+  }
+
+  .asc-slot {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .asc-slot--phone {
+    max-width: 210px;
+  }
+
+  .asc-tag--right {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .asc-stage {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    margin-bottom: 60px;
+  }
+
+  .asc-slot--identity,
+  .asc-slot--browser,
+  .asc-slot--laptop {
+    max-width: 420px;
+  }
+
+  .asc-slot--phone {
+    max-width: 196px;
+  }
+}

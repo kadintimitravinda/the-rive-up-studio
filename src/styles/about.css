@@ -1,0 +1,423 @@
+/* ==========================================================================
+   01 / THE STUDIO — Minimal Swiss editorial spread on Off-white (#F7F7F5)
+   with interactive architectural LineGrid background. No clutter, no cards.
+   ========================================================================== */
+
+.studio-section {
+  position: relative;
+  background-color: var(--offwhite);
+  color: var(--black);
+  padding: clamp(88px, 11vw, 152px) 0 clamp(96px, 12vw, 164px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Strictly contained fine-line interactive grid layer */
+.studio-dotgrid-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.studio-content-layer {
+  position: relative;
+  z-index: 1;
+}
+
+/* 1. Quiet top section label (horizontal divider removed) */
+.studio-index-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(40px, 5.5vw, 72px);
+}
+
+.studio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.studio-label-dot {
+  width: 7px;
+  height: 7px;
+  background-color: var(--orange);
+  display: inline-block;
+}
+
+/* 2. Preserved asymmetric two-column About the Studio spread */
+.studio-about-spread {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(32px, 5vw, 72px);
+  margin-bottom: clamp(84px, 11vw, 148px);
+}
+
+.studio-heading-col {
+  grid-column: span 7;
+}
+
+.studio-main-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.65rem, 5.75vw, 5.35rem);
+  line-height: 0.96;
+  letter-spacing: -0.042em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.studio-line-clip {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.04em 0.08em;
+}
+
+.studio-line-text {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.studio-word-blue {
+  position: relative;
+  display: inline-block;
+  color: var(--blue);
+}
+
+.studio-word-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.04em;
+  height: clamp(4px, 0.42vw, 6px);
+  background-color: var(--blue);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.studio-copy-col {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-left: clamp(20px, 2.6vw, 34px);
+  border-left: 2px solid var(--orange);
+}
+
+.studio-lead-copy {
+  font-family: var(--font-sans);
+  font-size: clamp(1.04rem, 1.28vw, 1.22rem);
+  font-weight: 400;
+  line-height: 1.66;
+  color: rgba(8, 8, 8, 0.78);
+  max-width: 40ch;
+}
+
+.studio-support-row {
+  padding-top: 20px;
+  border-top: 1px solid rgba(8, 8, 8, 0.14);
+}
+
+.studio-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.studio-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(8, 8, 8, 0.14);
+  color: rgba(8, 8, 8, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    color 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.studio-icon-btn:hover {
+  color: var(--black);
+  border-color: rgba(8, 8, 8, 0.34);
+  background-color: var(--white);
+  box-shadow: 0 6px 14px rgba(8, 8, 8, 0.06);
+}
+
+.studio-icon-btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.studio-icon-btn.is-liked {
+  color: var(--blue);
+  border-color: rgba(7, 85, 214, 0.38);
+  background-color: rgba(7, 85, 214, 0.08);
+}
+
+.studio-icon-btn.is-saved {
+  color: var(--orange);
+  border-color: rgba(240, 68, 11, 0.38);
+  background-color: rgba(240, 68, 11, 0.08);
+}
+
+.studio-icon-btn.is-copied {
+  color: var(--blue);
+  border-color: rgba(8, 185, 233, 0.5);
+  background-color: rgba(8, 185, 233, 0.1);
+}
+
+.studio-copied-note {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-left: 2px;
+}
+
+/* 3. Split Lower Layout: Statement (left) + 2x2 Animated Features (right) */
+.studio-lower-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(36px, 5vw, 72px);
+}
+
+.studio-statement {
+  grid-column: span 5;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.38rem, 2.25vw, 2.05rem);
+  line-height: 1.38;
+  letter-spacing: -0.025em;
+  color: var(--black);
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.studio-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.07em;
+  letter-spacing: -0.015em;
+  padding-inline: 0.02em;
+}
+
+.studio-accent--blue {
+  color: var(--blue);
+}
+
+.studio-accent--cyan {
+  color: #067ea1;
+}
+
+.studio-accent--orange {
+  color: #d93b08;
+}
+
+.studio-accent--yellow {
+  color: #a66b00;
+}
+
+/* Right-side 2x2 animated features — pure airy placement, zero box clutter */
+.studio-features-grid {
+  grid-column: span 7;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(28px, 4vw, 56px);
+  row-gap: clamp(36px, 4.4vw, 56px);
+}
+
+.sfeat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: default;
+  transition: transform 0.36s var(--ease-editorial);
+}
+
+.sfeat-item:hover {
+  transform: translateY(-4px);
+}
+
+.sfeat-icon-wrap {
+  width: 68px;
+  height: 68px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.sfeat-svg {
+  width: 68px;
+  height: 68px;
+  display: block;
+  overflow: visible;
+}
+
+/* Subtle custom icon motion (alive at rest, expressive on hover) */
+.sfeat-rays {
+  transform-origin: 36px 33px;
+  transition: transform 0.42s var(--ease-editorial);
+}
+
+.sfeat-bulb-core {
+  transform-origin: 36px 32px;
+  animation: sfeatPulse 3.6s ease-in-out infinite;
+}
+
+.sfeat-item:hover .sfeat-rays {
+  transform: scale(1.16);
+}
+
+@keyframes sfeatPulse {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.08);
+  }
+}
+
+.sfeat-nib {
+  transform-origin: 36px 35px;
+  transition: transform 0.42s var(--ease-editorial);
+}
+
+.sfeat-item:hover .sfeat-nib {
+  transform: rotate(-10deg) translateY(-2px);
+}
+
+.sfeat-cursor {
+  transform-origin: 45px 41px;
+  transition: transform 0.42s var(--ease-editorial);
+}
+
+.sfeat-item:hover .sfeat-cursor {
+  transform: translate(-4px, -4px);
+}
+
+.sfeat-dashes {
+  transition: transform 0.38s var(--ease-editorial), opacity 0.3s ease;
+}
+
+.sfeat-item:hover .sfeat-dashes {
+  transform: translateX(-3px);
+}
+
+.sfeat-check {
+  transition: transform 0.38s var(--ease-editorial);
+  transform-origin: 36px 35px;
+}
+
+.sfeat-item:hover .sfeat-check {
+  transform: scale(1.1);
+}
+
+.sfeat-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.08rem, 1.38vw, 1.24rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--black);
+}
+
+.sfeat-desc {
+  font-family: var(--font-sans);
+  font-size: clamp(0.88rem, 1.02vw, 0.95rem);
+  line-height: 1.58;
+  color: rgba(8, 8, 8, 0.64);
+  max-width: 30ch;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1040px) {
+  .studio-about-spread {
+    align-items: start;
+  }
+
+  .studio-lower-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .studio-statement,
+  .studio-features-grid {
+    grid-column: 1 / -1;
+  }
+
+  .studio-statement {
+    max-width: 32ch;
+  }
+}
+
+@media (max-width: 820px) {
+  .studio-about-spread {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-bottom: 68px;
+  }
+
+  .studio-heading-col,
+  .studio-copy-col {
+    grid-column: 1 / -1;
+  }
+
+  .studio-copy-col {
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .studio-section {
+    padding: 72px 0 84px;
+  }
+
+  .studio-main-heading {
+    font-size: clamp(2.2rem, 10.6vw, 3.35rem);
+    line-height: 1;
+  }
+
+  .studio-lead-copy {
+    font-size: 1.04rem;
+  }
+
+  .studio-statement {
+    font-size: clamp(1.32rem, 5.8vw, 1.72rem);
+    line-height: 1.38;
+  }
+
+  .studio-features-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sfeat-bulb-core {
+    animation: none;
+  }
+}

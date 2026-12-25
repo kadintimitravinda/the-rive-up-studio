@@ -1,0 +1,321 @@
+/* ==========================================================================
+   NAVBAR — Dark charcoal pill shell hosting official ReactBits PillNav
+   ========================================================================== */
+
+.navbar-float-wrap {
+  position: fixed;
+  top: clamp(12px, 1.8vw, 20px);
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  justify-content: center;
+  padding-inline: clamp(12px, 3vw, 28px);
+  pointer-events: none;
+}
+
+.navbar-pill {
+  pointer-events: auto;
+  position: relative;
+  width: min(100%, 1120px);
+  min-height: 62px;
+  padding: 6px 6px 6px 10px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(20, 21, 25, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 16px 42px rgba(8, 8, 8, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.07) inset;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: background-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.navbar-pill.is-scrolled {
+  background-color: rgba(14, 15, 18, 0.97);
+  box-shadow:
+    0 20px 48px rgba(8, 8, 8, 0.42),
+    0 1px 0 rgba(255, 255, 255, 0.09) inset;
+}
+
+/* Left side: Original untouched logo + "Creative Minds" (no subtitle) */
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+  padding-right: 4px;
+}
+
+.nav-logo-badge {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background-color: var(--white);
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-editorial);
+}
+
+.nav-brand:hover .nav-logo-badge {
+  transform: scale(1.04);
+}
+
+.nav-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.nav-brand-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.nav-brand-creative {
+  color: #FFFFFF;
+}
+
+.nav-brand-minds {
+  color: #F0440B;
+}
+
+/* Center official ReactBits PillNav container */
+.nav-pill-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  flex: 1;
+}
+
+/* Switchable sliding highlight theme (data-pill-theme="multicolor" | "orange") */
+.nav-pill-center .pill-nav,
+.navbar-mobile-only .pill-nav {
+  --pn-pill: var(--pill-highlight-bg);
+  --pn-pill-ink: var(--pill-highlight-ink);
+  --pn-dot: var(--pill-highlight-dot);
+}
+
+[data-pill-theme='orange'] .pill-nav {
+  --pn-pill: var(--pill-highlight-orange);
+  --pn-pill-ink: var(--pill-highlight-orange-ink);
+  --pn-dot: var(--pill-highlight-orange-dot);
+}
+
+[data-pill-theme='multicolor'] .pill-nav__fill {
+  background: var(--pill-highlight-multicolor);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+[data-pill-theme='multicolor'] .pill-nav__dot {
+  background: var(--pill-highlight-multicolor-dot);
+}
+
+[data-pill-theme='multicolor'] .pill-nav[data-dot-lit] .pill-nav__dot {
+  background: #FFFFFF;
+}
+
+[data-pill-theme='multicolor'] .pill-nav__row[aria-current] {
+  background: var(--pill-highlight-multicolor-row);
+  color: var(--pill-highlight-multicolor-ink);
+}
+
+/* Right side: subtle FAQs pill + white rounded pill CTA ("Let's Create ↗") */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nav-faq-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(247, 247, 245, 0.9);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.24s var(--ease-editorial);
+}
+
+.nav-faq-pill:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.nav-faq-pill.is-active {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: #FFFFFF;
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 6px 0 20px;
+  border-radius: var(--radius-pill);
+  background-color: var(--white);
+  color: var(--black);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: background-color 0.22s ease, transform 0.25s var(--ease-editorial);
+}
+
+.nav-cta:hover {
+  background-color: var(--offwhite-panel);
+  transform: translateY(-1px);
+}
+
+.nav-cta-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #EFEFEF;
+  color: var(--black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s var(--ease-editorial), background-color 0.22s ease;
+}
+
+.nav-cta:hover .nav-cta-arrow {
+  background-color: #E3E3DF;
+  transform: translate(1px, -1px);
+}
+
+/* Mobile wrapper using official ReactBits PillNav morphing panel */
+.navbar-mobile-only {
+  display: none;
+  pointer-events: auto;
+  width: 100%;
+  max-width: 580px;
+  position: relative;
+}
+
+.mobile-brand-floating {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-mobile-only .pill-nav[data-collapsed] {
+  width: 100%;
+}
+
+.navbar-mobile-only .pill-nav[data-layout='joined'] {
+  padding: 6px 8px 6px 8px;
+  min-height: 58px;
+}
+
+.navbar-mobile-only .pill-nav__logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background-color: var(--white);
+  padding: 4px;
+  overflow: hidden;
+}
+
+.navbar-mobile-only .pill-nav__mark {
+  width: 100%;
+  height: 100%;
+}
+
+.mobile-brand-label {
+  position: absolute;
+  left: 60px;
+  top: 29px;
+  transform: translateY(-50%);
+  z-index: 6;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.94rem;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.navbar-mobile-only .pill-nav__panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.navbar-mobile-cta-wrap {
+  padding: 8px 6px 2px;
+}
+
+@media (max-width: 1120px) {
+  .nav-brand-wordmark {
+    font-size: 0.88rem;
+  }
+
+  .navbar-pill {
+    gap: 8px;
+  }
+
+  .nav-faq-pill {
+    padding: 0 11px;
+    font-size: 0.74rem;
+  }
+
+  .nav-cta {
+    padding: 0 5px 0 15px;
+    gap: 9px;
+    font-size: 0.82rem;
+  }
+}
+
+/* Switch cleanly to ReactBits PillNav native morphing mobile menu below 1040px */
+@media (max-width: 1040px) {
+  .navbar-pill {
+    display: none;
+  }
+
+  .navbar-mobile-only {
+    display: block;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-brand-wordmark {
+    font-size: 0.86rem;
+  }
+}

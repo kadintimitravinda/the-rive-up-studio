@@ -1,0 +1,980 @@
+/* ==========================================================================
+   CreationMockup — Crisp, realistic device & browser shells for all 6
+   Our Creations concept case studies. Scales seamlessly card -> modal.
+   ========================================================================== */
+
+.cm-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 3vw, 34px);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cm-root.is-detail {
+  padding: clamp(24px, 4vw, 48px);
+}
+
+/* Shared hardware primitives */
+.cm-browser,
+.cm-desktop {
+  width: 100%;
+  max-width: 96%;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(8, 8, 8, 0.16), 0 4px 12px rgba(8, 8, 8, 0.08);
+  transition: transform 0.55s var(--ease-editorial);
+}
+
+.cm-browser-bar {
+  height: 24px;
+  background-color: #f3f2ee;
+  padding: 0 10px;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+}
+
+.cm-browser-bar.is-dark {
+  background-color: #161820;
+}
+
+.cm-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.cm-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(8, 8, 8, 0.18);
+}
+
+.cm-browser-bar.is-dark .cm-dots span {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.cm-url {
+  justify-self: center;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.05em;
+  color: rgba(8, 8, 8, 0.52);
+  background-color: rgba(8, 8, 8, 0.05);
+  padding: 2px 12px;
+  border-radius: 999px;
+}
+
+.cm-url.is-dark {
+  color: rgba(255, 255, 255, 0.56);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Dual titanium smartphone shells */
+.cm-phone {
+  position: relative;
+  width: clamp(132px, 31%, 192px);
+  aspect-ratio: 9 / 18.6;
+  border-radius: 26px;
+  padding: 6px;
+  background: linear-gradient(155deg, #2b2d34 0%, #0d0e12 58%, #202229 100%);
+  box-shadow: 0 28px 56px rgba(8, 8, 8, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 0.6s var(--ease-editorial);
+}
+
+.cm-phone--back {
+  transform: translate(-10%, 6%) rotate(-7deg) scale(0.92);
+  z-index: 1;
+}
+
+.cm-phone--front {
+  transform: translate(6%, -4%) rotate(5deg);
+  z-index: 2;
+}
+
+.cm-phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 21px;
+  overflow: hidden;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cm-island {
+  align-self: center;
+  width: 34%;
+  height: 9px;
+  border-radius: 999px;
+  background-color: #050507;
+  margin-bottom: 2px;
+}
+
+.cm-island.is-light {
+  background-color: rgba(8, 8, 8, 0.72);
+}
+
+/* --------------------------------------------------------------------------
+   01. FITY — Fitness Tracking Mobile App
+   -------------------------------------------------------------------------- */
+.cm-fity-screen {
+  background: linear-gradient(170deg, #0e171e 0%, #091015 100%);
+  color: #f4f8f6;
+}
+
+.cm-fity-top,
+.cm-fity-session-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(244, 248, 246, 0.78);
+}
+
+.cm-fity-dot,
+.cm-fity-session-head i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #2ce59b;
+  display: block;
+}
+
+.cm-fity-ring-wrap {
+  position: relative;
+  width: 78%;
+  aspect-ratio: 1;
+  align-self: center;
+  margin: auto 0;
+  display: grid;
+  place-items: center;
+}
+
+.cm-fity-ring {
+  width: 100%;
+  height: 100%;
+}
+
+.cm-fity-ring-label {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-mono);
+}
+
+.cm-fity-ring-label strong {
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.cm-fity-ring-label span {
+  font-size: 0.44rem;
+  color: #2ce59b;
+  letter-spacing: 0.1em;
+}
+
+.cm-fity-bars {
+  height: 36px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: 4px;
+}
+
+.cm-fity-bars i {
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.18);
+  display: block;
+}
+
+.cm-fity-bars i.is-hot {
+  background-color: #2ce59b;
+}
+
+.cm-fity-timer {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin-top: 4px;
+}
+
+.cm-fity-wave {
+  height: 36px;
+  margin: auto 0;
+}
+
+.cm-fity-wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cm-fity-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.cm-fity-metrics div {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cm-fity-metrics b {
+  height: 6px;
+  width: 60%;
+  border-radius: 3px;
+  background-color: #2ce59b;
+}
+
+.cm-fity-metrics span {
+  height: 4px;
+  width: 82%;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.cm-fity-cta {
+  margin-top: 2px;
+  padding: 7px;
+  border-radius: 999px;
+  background-color: #2ce59b;
+  color: #091015;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* --------------------------------------------------------------------------
+   02. SELLZY — eCommerce Website
+   -------------------------------------------------------------------------- */
+.cm-sellzy-body {
+  background-color: #faf7f2;
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cm-sellzy-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #141414;
+}
+
+.cm-sellzy-links {
+  display: flex;
+  gap: 8px;
+}
+
+.cm-sellzy-links i {
+  width: 18px;
+  height: 3.5px;
+  border-radius: 2px;
+  background-color: rgba(20, 20, 20, 0.26);
+  display: block;
+}
+
+.cm-sellzy-bag {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background-color: #f0440b;
+}
+
+.cm-sellzy-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.cm-sellzy-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.cm-sellzy-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  letter-spacing: 0.1em;
+  color: #f0440b;
+  font-weight: 600;
+}
+
+.cm-sellzy-h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(0.95rem, 1.8vw, 1.38rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: #141414;
+}
+
+.cm-sellzy-btn {
+  margin-top: 2px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: #141414;
+  color: #faf7f2;
+  font-family: var(--font-mono);
+  font-size: 0.44rem;
+  letter-spacing: 0.08em;
+}
+
+.cm-sellzy-visual {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
+  border-radius: 10px;
+  background: linear-gradient(155deg, #f0440b 0%, #c93305 100%);
+  overflow: hidden;
+}
+
+.cm-sellzy-arch {
+  position: absolute;
+  width: 68%;
+  height: 82%;
+  right: -8%;
+  bottom: -14%;
+  border-radius: 999px 999px 0 0;
+  background-color: #faf7f2;
+  opacity: 0.92;
+}
+
+.cm-sellzy-tag {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #ffb20a;
+}
+
+.cm-sellzy-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.cm-sellzy-card {
+  background: #ffffff;
+  border-radius: 7px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cm-sellzy-card i {
+  height: 28px;
+  border-radius: 5px;
+  display: block;
+}
+
+.cm-sellzy-card span {
+  height: 3.5px;
+  width: 68%;
+  border-radius: 2px;
+  background-color: rgba(20, 20, 20, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   03. AI TEXT TO VIDEO — SaaS Website
+   -------------------------------------------------------------------------- */
+.cm-aiv-body {
+  background-color: #0d1021;
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cm-aiv-prompt {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(8, 185, 233, 0.34);
+  border-radius: 999px;
+  padding: 5px 5px 5px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cm-aiv-spark {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #08b9e9;
+  flex-shrink: 0;
+}
+
+.cm-aiv-prompt-text {
+  flex: 1;
+  font-family: var(--font-sans);
+  font-size: 0.5rem;
+  color: rgba(233, 242, 255, 0.66);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cm-aiv-gen {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0755d6, #08b9e9);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.42rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.cm-aiv-stage {
+  position: relative;
+  aspect-ratio: 16 / 7.8;
+  border-radius: 10px;
+  background: radial-gradient(circle at 60% 42%, #1d3d85 0%, #0d1736 60%, #090d1c 100%);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.cm-aiv-grad-beam {
+  position: absolute;
+  inset: auto -10% -20% 25%;
+  height: 60%;
+  background: linear-gradient(120deg, rgba(8, 185, 233, 0.35), rgba(7, 85, 214, 0));
+  transform: rotate(-12deg);
+}
+
+.cm-aiv-play-orb {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 22px rgba(8, 185, 233, 0.35);
+  position: relative;
+  z-index: 2;
+}
+
+.cm-aiv-play-orb::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 9px;
+  border-style: solid;
+  border-width: 6px 0 6px 9px;
+  border-color: transparent transparent transparent #0755d6;
+}
+
+.cm-aiv-badge {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(8, 8, 8, 0.56);
+  color: #e9f2ff;
+  font-family: var(--font-mono);
+  font-size: 0.42rem;
+  letter-spacing: 0.08em;
+}
+
+.cm-aiv-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 1fr;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cm-aiv-clip {
+  height: 18px;
+  border-radius: 4px;
+}
+
+.cm-aiv-clip--1 {
+  background: linear-gradient(90deg, #0755d6, #08b9e9);
+}
+
+.cm-aiv-clip--2 {
+  background: linear-gradient(90deg, #253b73, #3c65b8);
+}
+
+.cm-aiv-clip--3 {
+  background: linear-gradient(90deg, #08b9e9, #36d7f5);
+}
+
+.cm-aiv-playhead {
+  position: absolute;
+  left: 38%;
+  top: 2px;
+  bottom: 2px;
+  width: 2px;
+  background-color: #ffb20a;
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   04. DOCLYN — Doctor Consultation Mobile App
+   -------------------------------------------------------------------------- */
+.cm-doc-screen {
+  background-color: #f4f9fc;
+  color: #0f222d;
+}
+
+.cm-doc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: #0f222d;
+}
+
+.cm-doc-status {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #0d9488;
+}
+
+.cm-doc-search {
+  height: 16px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid rgba(15, 34, 45, 0.1);
+}
+
+.cm-doc-card {
+  background-color: #ffffff;
+  border-radius: 9px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 3px 10px rgba(15, 34, 45, 0.05);
+}
+
+.cm-doc-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: block;
+}
+
+.cm-doc-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cm-doc-lines b {
+  height: 4.5px;
+  width: 76%;
+  border-radius: 2px;
+  background-color: #0f222d;
+}
+
+.cm-doc-lines span {
+  height: 3.5px;
+  width: 52%;
+  border-radius: 2px;
+  background-color: rgba(15, 34, 45, 0.24);
+}
+
+.cm-doc-slots {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.cm-doc-slots span {
+  padding: 4px 0;
+  border-radius: 6px;
+  background: #ffffff;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.42rem;
+  color: rgba(15, 34, 45, 0.72);
+}
+
+.cm-doc-slots span.is-picked {
+  background: #0d9488;
+  color: #ffffff;
+}
+
+.cm-doc-video-screen {
+  background: linear-gradient(165deg, #0d9488 0%, #0a585c 100%);
+  position: relative;
+}
+
+.cm-doc-call-bg {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cm-doc-caller-ring {
+  width: 54%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+}
+
+.cm-doc-live-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(8, 8, 8, 0.28);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.42rem;
+  letter-spacing: 0.08em;
+}
+
+.cm-doc-pip {
+  position: absolute;
+  right: 10px;
+  bottom: 44px;
+  width: 28px;
+  height: 36px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 10px rgba(8, 8, 8, 0.2);
+}
+
+.cm-doc-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.cm-doc-controls span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.cm-doc-controls span.is-end {
+  background: #f0440b;
+}
+
+/* --------------------------------------------------------------------------
+   05. MULTIVENDOR ADMIN DASHBOARD
+   -------------------------------------------------------------------------- */
+.cm-dash {
+  background-color: #111318;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  min-height: 210px;
+}
+
+.cm-dash-side {
+  background-color: #0b0c10;
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cm-dash-brand {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #ffb20a, #f0440b);
+  margin-bottom: 6px;
+}
+
+.cm-dash-side i {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.18);
+  display: block;
+}
+
+.cm-dash-side i.is-on {
+  width: 18px;
+  background-color: #08b9e9;
+}
+
+.cm-dash-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cm-dash-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cm-dash-title {
+  width: 90px;
+  height: 7px;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.88);
+}
+
+.cm-dash-pills {
+  display: flex;
+  gap: 5px;
+}
+
+.cm-dash-pills span {
+  width: 24px;
+  height: 9px;
+  border-radius: 999px;
+}
+
+.cm-dash-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.cm-dash-kpis div {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cm-dash-kpis i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: block;
+}
+
+.cm-dash-kpis b {
+  width: 56%;
+  height: 6px;
+  border-radius: 3px;
+  background: #ffffff;
+}
+
+.cm-dash-kpis span {
+  width: 78%;
+  height: 3.5px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.cm-dash-chart {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 9px;
+  padding: 8px 8px 0;
+  min-height: 70px;
+}
+
+.cm-dash-chart svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cm-dash-table {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cm-dash-table div {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  padding: 6px 8px;
+  display: grid;
+  grid-template-columns: 8px 1fr 0.8fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.cm-dash-table i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: block;
+}
+
+.cm-dash-table span {
+  height: 4px;
+  width: 64%;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.cm-dash-table b {
+  height: 4px;
+  border-radius: 999px;
+}
+
+/* --------------------------------------------------------------------------
+   06. MENTAL HEALTH WEBSITE — Calm Wellness Editorial
+   -------------------------------------------------------------------------- */
+.cm-mh-body {
+  background-color: #fafbf9;
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cm-mh-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #1e352f;
+}
+
+.cm-mh-links {
+  display: flex;
+  gap: 8px;
+}
+
+.cm-mh-links i {
+  width: 18px;
+  height: 3.5px;
+  border-radius: 2px;
+  background: rgba(30, 53, 47, 0.25);
+  display: block;
+}
+
+.cm-mh-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c97b63;
+}
+
+.cm-mh-hero {
+  position: relative;
+  border-radius: 12px;
+  background: linear-gradient(155deg, #e7efe8 0%, #d4e3d7 100%);
+  padding: 16px 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.cm-mh-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.44rem;
+  letter-spacing: 0.12em;
+  color: #2f5d50;
+}
+
+.cm-mh-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+  line-height: 1.04;
+  font-weight: 600;
+  color: #1e352f;
+  z-index: 2;
+}
+
+.cm-mh-h1 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: #2f5d50;
+}
+
+.cm-mh-orb {
+  position: absolute;
+  right: -14px;
+  bottom: -24px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 123, 99, 0.42) 0%, rgba(201, 123, 99, 0) 72%);
+}
+
+.cm-mh-btn {
+  margin-top: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: #1e352f;
+  color: #fafbf9;
+  font-family: var(--font-mono);
+  font-size: 0.42rem;
+  letter-spacing: 0.08em;
+  z-index: 2;
+}
+
+.cm-mh-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.cm-mh-pills span {
+  height: 22px;
+  border-radius: 8px;
+  background: #eef3ef;
+}
+
+/* Smooth hover micro-shifts triggered from parent portfolio card */
+.creation-card:hover .cm-browser,
+.creation-card:hover .cm-desktop {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.creation-card:hover .cm-phone--back {
+  transform: translate(-14%, 3%) rotate(-9deg) scale(0.94);
+}
+
+.creation-card:hover .cm-phone--front {
+  transform: translate(10%, -7%) rotate(7deg) scale(1.03);
+}

@@ -1,0 +1,313 @@
+/* ==========================================================================
+   HeroWebMarquee — Full-bleed seamless infinite staggered website gallery
+   Inspired by the horizontal showcase marquee reference video.
+   ========================================================================== */
+
+.hwm-root {
+  position: relative;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 18px 0 36px;
+  overflow: hidden;
+  overflow-x: clip;
+}
+
+/* Soft edge dissolve masks so previews glide cleanly into off-white grid */
+.hwm-viewport {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.hwm-track {
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+  will-change: transform;
+  animation: hwmScroll 48s linear infinite;
+}
+
+/* Smoothly pause marquee glide while hovering any showcase card */
+.hwm-root:hover .hwm-track {
+  animation-play-state: paused;
+}
+
+.hwm-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding-right: 24px;
+}
+
+@keyframes hwmScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Individual staggered showcase card widths for visual depth */
+.hwm-card {
+  flex: 0 0 auto;
+  margin-top: var(--hwm-offset, 0px);
+  position: relative;
+  z-index: 1;
+}
+
+.hwm-card--md {
+  width: clamp(290px, 26vw, 376px);
+}
+
+.hwm-card--lg {
+  width: clamp(310px, 28vw, 408px);
+}
+
+.hwm-card--xl {
+  width: clamp(326px, 29.5vw, 432px);
+}
+
+.hwm-card:hover {
+  z-index: 20;
+}
+
+/* Gentle continuous floating drift (GPU transform only) */
+.hwm-float {
+  animation: hwmFloat 6.6s ease-in-out infinite;
+  animation-delay: var(--hwm-delay, 0s);
+  will-change: transform;
+}
+
+.hwm-root:hover .hwm-float {
+  animation-play-state: paused;
+}
+
+@keyframes hwmFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+/* Gallery-grade rounded white presentation shell */
+.hwm-frame {
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(8, 8, 8, 0.085);
+  border-radius: 22px;
+  padding: 10px 10px 14px;
+  box-shadow:
+    0 20px 44px rgba(8, 8, 8, 0.075),
+    0 4px 12px rgba(8, 8, 8, 0.035);
+  transition:
+    transform 0.42s var(--ease-editorial),
+    box-shadow 0.42s var(--ease-editorial),
+    border-color 0.3s ease;
+}
+
+.hwm-card:hover .hwm-frame {
+  transform: translateY(-9px) scale(1.032);
+  border-color: rgba(8, 8, 8, 0.16);
+  box-shadow:
+    0 34px 68px rgba(8, 8, 8, 0.14),
+    0 10px 22px rgba(8, 8, 8, 0.06);
+}
+
+/* Browser window media viewport — tight scale crops outer image margin cleanly */
+.hwm-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #f1f0ec;
+  border: 1px solid rgba(8, 8, 8, 0.06);
+}
+
+.hwm-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  display: block;
+  transform: scale(1.27);
+  transition: transform 0.56s var(--ease-editorial);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hwm-card:hover .hwm-img {
+  transform: scale(1.32);
+}
+
+/* Clean editorial card footer (zero invented metrics) */
+.hwm-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 6px 2px;
+  text-align: left;
+}
+
+.hwm-meta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hwm-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--black);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hwm-category {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: rgba(8, 8, 8, 0.56);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hwm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: var(--offwhite);
+  border: 1px solid rgba(8, 8, 8, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(8, 8, 8, 0.74);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hwm-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--hwm-accent, var(--blue));
+  flex-shrink: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+  .hwm-group {
+    gap: 18px;
+    padding-right: 18px;
+  }
+
+  .hwm-card--md,
+  .hwm-card--lg,
+  .hwm-card--xl {
+    width: clamp(270px, 42vw, 340px);
+  }
+}
+
+@media (max-width: 640px) {
+  .hwm-root {
+    padding: 12px 0 28px;
+  }
+
+  .hwm-viewport {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 4%,
+      #000 96%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 4%,
+      #000 96%,
+      transparent 100%
+    );
+  }
+
+  .hwm-group {
+    gap: 14px;
+    padding-right: 14px;
+  }
+
+  .hwm-card--md,
+  .hwm-card--lg,
+  .hwm-card--xl {
+    width: 276px;
+  }
+
+  .hwm-card {
+    margin-top: calc(var(--hwm-offset, 0px) * 0.55);
+  }
+
+  .hwm-frame {
+    border-radius: 18px;
+    padding: 8px 8px 12px;
+  }
+
+  .hwm-media {
+    border-radius: 12px;
+  }
+
+  .hwm-title {
+    font-size: 0.88rem;
+  }
+
+  .hwm-category {
+    font-size: 0.68rem;
+  }
+
+  .hwm-pill {
+    display: none;
+  }
+}
+
+/* Respect reduced motion — render a clean static swipeable row */
+@media (prefers-reduced-motion: reduce) {
+  .hwm-viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hwm-track,
+  .hwm-float {
+    animation: none !important;
+  }
+
+  .hwm-group[aria-hidden='true'] {
+    display: none;
+  }
+}

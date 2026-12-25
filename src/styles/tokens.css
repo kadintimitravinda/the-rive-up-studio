@@ -1,0 +1,83 @@
+:root {
+  /* Official THE RIVE UP STUDIO Palette */
+  --black: #080808;
+  --charcoal: #16171B;
+  --charcoal-elevated: #202227;
+  --charcoal-active: #2E3037;
+  --offwhite: #F7F7F5;
+  --offwhite-panel: #EEEEEA;
+  --white: #FFFFFF;
+
+  --blue: #0755D6;
+  --cyan: #08B9E9;
+  --orange: #F0440B;
+  --yellow: #FFB20A;
+
+  /* PillNav Sliding Highlight Presets (color experiment — easy rollback to orange) */
+  --pill-highlight-orange: #F0440B;
+  --pill-highlight-orange-ink: #FFFFFF;
+  --pill-highlight-orange-dot: #F0440B;
+
+  --pill-highlight-multicolor: linear-gradient(
+    90deg,
+    color-mix(in srgb, #0755D6 78%, #080808) 0%,
+    color-mix(in srgb, #0755D6 78%, #080808) 28%,
+    color-mix(in srgb, #08B9E9 70%, #080808) 43%,
+    color-mix(in srgb, #FFB20A 72%, #080808) 57%,
+    color-mix(in srgb, #F0440B 82%, #080808) 72%,
+    color-mix(in srgb, #F0440B 82%, #080808) 100%
+  );
+  --pill-highlight-multicolor-row: linear-gradient(
+    96deg,
+    color-mix(in srgb, #0755D6 78%, #080808) 0%,
+    color-mix(in srgb, #08B9E9 70%, #080808) 36%,
+    color-mix(in srgb, #FFB20A 72%, #080808) 68%,
+    color-mix(in srgb, #F0440B 82%, #080808) 100%
+  );
+  --pill-highlight-multicolor-ink: #FFFFFF;
+  --pill-highlight-multicolor-dot: linear-gradient(
+    90deg,
+    #0755D6 0%,
+    #08B9E9 35%,
+    #FFB20A 70%,
+    #F0440B 100%
+  );
+
+  /* Active PillNav Theme: swap to --pill-highlight-orange* to restore solid orange */
+  --pill-highlight-bg: var(--pill-highlight-multicolor);
+  --pill-highlight-ink: var(--pill-highlight-multicolor-ink);
+  --pill-highlight-dot: var(--pill-highlight-multicolor-dot);
+
+  /* Ink & Borders */
+  --ink-dark: #080808;
+  --ink-dark-muted: rgba(8, 8, 8, 0.64);
+  --ink-light: #F7F7F5;
+  --ink-light-muted: rgba(247, 247, 245, 0.68);
+  --border-dark: rgba(8, 8, 8, 0.12);
+  --border-light: rgba(247, 247, 245, 0.12);
+  --border-charcoal: rgba(255, 255, 255, 0.1);
+
+  /* Typography */
+  --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Shape Language (rounded containers inspired by reference) */
+  --container-max: 1380px;
+  --gutter: clamp(18px, 4vw, 52px);
+  --section-pad: clamp(72px, 8.5vw, 124px);
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layering */
+  --z-base: 1;
+  --z-nav: 120;
+  --z-menu: 220;
+}
